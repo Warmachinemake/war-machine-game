@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WAR MACHINE - browser-based first-person arena shooter.">
+  <title>WAR MACHINE | Arena FPS</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-root">
+    <div id="topbar">
+      <div class="brand"><span class="brand-mark">W</span><span>WAR<span class="brand-accent"> MACHINE</span></span></div>
+      <div class="top-status"><span class="live-dot"></span> TRAINING SERVER <span class="status-divider">/</span> BUILD 0.1</div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-label">VITALS</div>
+        <div class="health-line"><span id="health-value">100</span><span class="muted"> / 100</span></div>
+        <div class="health-track"><div id="health-fill"></div></div>
+      </div>
+      <div class="hud-center">
+        <div class="match-label">ELIMINATE HOSTILES</div>
+        <div class="crosshair"><i></i><b></b><em></em><strong></strong></div>
+        <div id="hit-marker" class="hit-marker">×</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-label">ELIMINATIONS</div>
+        <div class="kills-value" id="kills-value">00</div>
+        <div class="wave-label">HOSTILES REMAINING <span id="remaining-value">05</span></div>
+      </div>
+      <div class="bottom-hud">
+        <div class="weapon-info"><div class="weapon-name">MK-01 <span>ASSAULT RIFLE</span></div><div class="ammo"><b id="ammo-value">30</b><span> / </span><span id="reserve-value">120</span></div></div>
+        <div class="controls-hint">WASD MOVE <span>•</span> MOUSE AIM <span>•</span> CLICK FIRE <span>•</span> R RELOAD <span>•</span> ESC PAUSE</div>
+      </div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="menu-panel">
+        <div class="eyebrow"><span class="live-dot"></span> SINGLE PLAYER // TRAINING GROUNDS</div>
+        <h1>WAR<br><span>MACHINE</span></h1>
+        <p class="tagline">ENTER THE ARENA. HOLD YOUR GROUND.</p>
+        <div class="menu-rule"></div>
+        <div class="mode-row"><div><small>GAME MODE</small><b>BOT SKIRMISH</b></div><div><small>MAP</small><b>IRON YARD</b></div><div><small>HOSTILES</small><b>05 BOTS</b></div></div>
+        <button id="start-button" class="primary-button">DEPLOY <span>→</span></button>
+        <div class="menu-foot">BROWSER FPS PROTOTYPE <span>•</span> BUILD 0.1.0</div>
+      </div>
+      <div class="menu-side-note">NO BACKUP<br>NO RETREAT<br><b>JUST SKILL.</b></div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <div class="small-panel"><div class="eyebrow">MATCH PAUSED</div><h2>TAKE A BREATHER</h2><p>Press resume when you're ready to return to the arena.</p><button id="resume-button" class="primary-button">RESUME MATCH →</button><button id="restart-button" class="secondary-button">RESTART MATCH</button></div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="small-panel"><div class="eyebrow" id="end-eyebrow">MATCH COMPLETE</div><h2 id="end-title">ARENA CLEARED</h2><p id="end-description">All hostiles eliminated.</p><div class="final-score"><small>ELIMINATIONS</small><b id="final-kills">05</b></div><button id="again-button" class="primary-button">PLAY AGAIN →</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="damage-flash"></div>
+    <div id="loading" class="loading">INITIALIZING ARENA<span>...</span></div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
